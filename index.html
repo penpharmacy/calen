@@ -1829,6 +1829,9 @@
         leaves.forEach(l => {
             if (l.name.startsWith('SYSTEM_') || !summary[l.name]) return;
 
+            // ไม่นำรายการที่เป็น "ประชุม" มานับรวมเป็นจำนวนวันลา
+            if ((l.type || '').trim() === 'ประชุม') return;
+
             const lStart = parseISO(l.start);
             const lEnd = parseISO(l.end);
 
